@@ -246,6 +246,38 @@ export interface ReportCheck {
   ok: boolean;
 }
 
+export interface BundleFile {
+  path: string;
+  category: "inputs" | "context" | "changes" | "artifacts" | "logs";
+  size: number;
+  run_id: string | null;
+  kind: string;
+}
+
+export interface BundleManifest {
+  generated_at: string;
+  session: SessionInfo;
+  categories: Record<BundleFile["category"], BundleFile[]>;
+  files: BundleFile[];
+  total_files: number;
+  total_bytes: number;
+}
+
+export interface ChangeRecord {
+  id: string;
+  run_id: string;
+  seq: number;
+  ts: number;
+  kind: "plan_edit" | "finding_replace" | "report_rewrite" | "lesson_add";
+  title: string;
+  summary: string;
+  reason: string;
+  before: string;
+  after: string;
+  targets: string[];
+  status: "applied" | "unresolved";
+}
+
 export interface AgentEvent {
   id: string;
   run_id: string;

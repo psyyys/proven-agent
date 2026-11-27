@@ -1,0 +1,25 @@
+services:
+  demo:
+    build:
+      context: .
+    image: proven-demo:local
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      PROVEN_HOST: 0.0.0.0
+      PROVEN_PORT: "8000"
+      PROVEN_MODE: ${PROVEN_MODE:-single}
+    volumes:
+      - demo-workspace:/app/workspace
+    init: true
+    restart: unless-stopped
+    mem_limit: 2g
+    cpus: 1.0
+    pids_limit: 256
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  demo-workspace:

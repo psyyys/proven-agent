@@ -520,7 +520,7 @@ export function Timeline({
         className="min-h-0 flex-1 overflow-y-auto px-4 py-5 scroll-thin sm:px-6"
       >
         <div className="tl mx-auto max-w-3xl">
-          <div className="text-lg font-semibold leading-snug">{view.question}</div>
+          <div className="text-xl font-semibold leading-snug">{view.question}</div>
           {items.map((item) => {
             switch (item.kind) {
               case "plan":

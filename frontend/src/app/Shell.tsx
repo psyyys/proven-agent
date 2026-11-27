@@ -5,6 +5,7 @@ import {
   CircleAlert,
   Command,
   Cpu,
+  FolderTree,
   Gauge,
   Lightbulb,
   Monitor,
@@ -24,6 +25,7 @@ import { useStore, type ViewId } from "./store";
 export const NAV: { id: ViewId; label: string; short: string; icon: typeof Sparkles; hint: string }[] = [
   { id: "analysis", label: "分析", short: "分析", icon: Sparkles, hint: "提问、查看执行过程和报告" },
   { id: "data", label: "数据", short: "数据", icon: Table2, hint: "浏览已加载的数据表" },
+  { id: "files", label: "项目文件", short: "文件", icon: FolderTree, hint: "输入、沟通、变更、产物与日志的交付包" },
   { id: "knowledge", label: "知识库", short: "知识", icon: BookOpen, hint: "文档与检索测试" },
   { id: "rules", label: "审核规则", short: "规则", icon: Scale, hint: "领域规则与审核员陷阱测试" },
   { id: "experience", label: "经验库", short: "经验", icon: Lightbulb, hint: "反思员总结的教训与已验证的代码" },
@@ -68,7 +70,7 @@ function NavRail() {
             onClick={() => setView(n.id)}
             title={`${n.label} · ${n.hint}`}
             className={cx(
-              "group flex flex-col items-center gap-0.5 rounded-xl px-1.5 py-1.5 text-[0.65rem] transition-colors md:w-12",
+              "group flex flex-col items-center gap-1 rounded-xl px-1.5 py-2 text-[0.7rem] transition-colors md:w-12",
               view === n.id ? "bg-accent-soft text-accent" : "text-muted hover:bg-sunken hover:text-ink",
             )}
           >
@@ -132,7 +134,7 @@ function TopBar({ actions }: { actions?: ReactNode }) {
   const { health, settings, newSession, setPaletteOpen, view } = useStore();
   const current = NAV.find((n) => n.id === view);
   return (
-    <header className="flex h-12 shrink-0 items-center gap-2 border-b border-line bg-panel px-3 sm:px-4">
+    <header className="flex h-14 shrink-0 items-center gap-2 border-b border-line bg-panel px-3 sm:px-4">
       <div className="md:hidden">
         <Logo />
       </div>

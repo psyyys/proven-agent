@@ -30,7 +30,7 @@ export function Button({
       disabled={rest.disabled || loading}
       className={cx(
         "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50",
-        size === "sm" ? "h-7 px-2.5 text-xs" : "h-8 px-3 text-sm",
+        size === "sm" ? "h-8 px-3 text-[0.8rem]" : "h-9 px-3.5 text-sm",
         VARIANTS[variant],
         className,
       )}
@@ -48,7 +48,7 @@ export function IconButton({ label, className, children, active, ...rest }: Reac
       title={label}
       aria-label={label}
       className={cx(
-        "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors disabled:opacity-40",
+        "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors disabled:cursor-not-allowed disabled:opacity-40",
         active ? "bg-accent-soft text-accent" : "text-muted hover:bg-sunken hover:text-ink",
         className,
       )}
@@ -103,7 +103,7 @@ export function Tabs<T extends string>({
           aria-selected={value === t.id}
           onClick={() => onChange(t.id)}
           className={cx(
-            "flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm transition-colors",
+            "flex items-center gap-1.5 border-b-2 px-3.5 py-2.5 text-sm transition-colors",
             value === t.id ? "border-accent font-medium text-ink" : "border-transparent text-muted hover:text-ink",
           )}
         >
@@ -183,7 +183,7 @@ export function Field({ label, hint, children }: { label: ReactNode; hint?: Reac
 }
 
 export function Input(props: React.InputHTMLAttributes<HTMLInputElement>) {
-  return <input {...props} className={cx("h-8 w-full rounded-lg border border-line bg-panel px-2.5 text-sm outline-none placeholder:text-faint focus:border-accent", props.className)} />;
+  return <input {...props} className={cx("h-9 w-full rounded-lg border border-line bg-panel px-3 text-sm outline-none placeholder:text-faint focus:border-accent", props.className)} />;
 }
 
 export function Empty({ icon, title, children }: { icon?: ReactNode; title: ReactNode; children?: ReactNode }) {

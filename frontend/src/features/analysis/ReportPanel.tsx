@@ -1,14 +1,15 @@
 import { useMemo, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { Activity, BadgeCheck, BarChart3, Copy, Download, FileText, Loader2, ScanSearch, ShieldAlert, ShieldCheck, Stamp, ThumbsUp } from "lucide-react";
+import { Activity, BadgeCheck, BarChart3, Copy, Download, FileDiff, FileText, Loader2, ScanSearch, ShieldAlert, ShieldCheck, Stamp, ThumbsUp } from "lucide-react";
 import { figuresOf, type RunView } from "../../lib/derive";
 import type { Finding, ReviewIssue } from "../../lib/types";
 import { Bar, cx, IconButton, Tabs } from "../../ui/kit";
 import { Plot } from "../../ui/Plot";
+import { ChangesPanel } from "./ChangesPanel";
 import { IssueRow } from "./IssueRow";
 
-type Tab = "report" | "findings" | "charts" | "usage";
+type Tab = "report" | "changes" | "findings" | "charts" | "usage";
 
 const PHASE_LABEL: Record<string, string> = {
   plan: "规划",
@@ -154,18 +155,21 @@ function ReviewSummary({ view }: { view: RunView }) {
 
 export function ReportPanel({
   view,
+  runId,
   onFocus,
   onVerify,
   verified,
   onNotify,
 }: {
   view: RunView | null;
+  runId: string | null;
   onFocus: (domId: string) => void;
   onVerify: () => void;
   verified: boolean;
   onNotify?: (text: string) => void;
 }) {
   const [tab, setTab] = useState<Tab>("report");
+  const [changeCount, setChangeCount] = useState(0);
   const figures = useMemo(() => (view ? figuresOf(view) : []), [view]);
   const findingsById = useMemo(() => Object.fromEntries((view?.findings ?? []).map((f) => [f.id, f])), [view]);
   const issuesOf = useMemo(() => {
@@ -207,6 +211,7 @@ export function ReportPanel({
           onChange={setTab}
           items={[
             { id: "report", label: "报告", icon: <FileText size={15} /> },
+            { id: "changes", label: "变更", icon: <FileDiff size={15} />, count: changeCount },
             { id: "findings", label: "结论", icon: <Stamp size={15} />, count: activeFindings },
             { id: "charts", label: "图表", icon: <BarChart3 size={15} />, count: figures.length },
             { id: "usage", label: "用量", icon: <Activity size={15} /> },
@@ -229,7 +234,7 @@ export function ReportPanel({
           <Empty text="提问后，报告会显示在这里。报告中的每个数字都可以点击，跳转到产生它的代码。" />
         ) : tab === "report" ? (
           view.report ? (
-            <div className="report text-[0.93rem]">
+            <div className="report text-base">
               <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
                 urlTransform={(u) => u}
@@ -273,6 +278,8 @@ export function ReportPanel({
           ) : (
             <Empty text={view.status === "error" ? "分析出错，没有生成报告。" : "分析进行中，报告会在核查后显示。"} spinning={view.status !== "error"} />
           )
+        ) : tab === "changes" ? (
+          <ChangesPanel runId={runId} onFocus={onFocus} onCount={setChangeCount} />
         ) : tab === "usage" ? (
           <UsagePanel view={view} />
         ) : tab === "findings" ? (

@@ -18,7 +18,7 @@ export interface Prefs {
 }
 
 export const DEFAULT_PREFS: Prefs = {
-  theme: "system",
+  theme: "light",
   density: "comfortable",
   fontSize: "md",
   defaultMode: "server",
@@ -26,14 +26,14 @@ export const DEFAULT_PREFS: Prefs = {
   autoScroll: true,
   showReasoning: false,
   codeOpenByDefault: false,
-  dockWidth: 300,
-  reportWidth: 460,
-  dockCollapsed: false,
+  dockWidth: 280,
+  reportWidth: 480,
+  dockCollapsed: true,
   reportCollapsed: false,
   pack: "business",
 };
 
-const KEY = "proven.prefs.v1";
+const KEY = "proven.prefs.v2";
 
 function load(): Prefs {
   try {
@@ -65,6 +65,6 @@ export function useApplyPrefs(prefs: Prefs) {
     if (prefs.theme === "system") root.removeAttribute("data-theme");
     else root.setAttribute("data-theme", prefs.theme);
     root.setAttribute("data-density", prefs.density);
-    root.style.fontSize = { sm: "14.5px", md: "16px", lg: "17.5px" }[prefs.fontSize];
+    root.style.fontSize = { sm: "15px", md: "16.5px", lg: "18px" }[prefs.fontSize];
   }, [prefs.theme, prefs.density, prefs.fontSize]);
 }

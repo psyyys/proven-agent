@@ -1,5 +1,7 @@
 import type {
   AgentEvent,
+  BundleManifest,
+  ChangeRecord,
   EvalListItem,
   EvalReport,
   EvolveListItem,
@@ -65,7 +67,11 @@ export const api = {
   cancel: (rid: string) => request("POST", `/api/runs/${rid}/cancel`),
   verify: (rid: string) => request<{ experience_id: number }>("POST", `/api/runs/${rid}/verify`),
   notebookUrl: (sid: string) => `/api/sessions/${sid}/notebook`,
+  files: (sid: string) => request<BundleManifest>("GET", `/api/sessions/${sid}/files`),
+  bundleUrl: (sid: string) => `/api/sessions/${sid}/bundle`,
   logUrl: (rid: string) => `/api/runs/${rid}/log.md`,
+  changes: (rid: string) => request<ChangeRecord[]>("GET", `/api/runs/${rid}/changes`),
+  changesUrl: (rid: string) => `/api/runs/${rid}/changes.md`,
   deleteSession: (sid: string) => fetch(`/api/sessions/${sid}`, { method: "DELETE" }),
   rows: (sid: string, name: string, offset: number, limit: number) =>
     request<TableRows>("GET", `/api/sessions/${sid}/tables/${encodeURIComponent(name)}/rows?offset=${offset}&limit=${limit}`),

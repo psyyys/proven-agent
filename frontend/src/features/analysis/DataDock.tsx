@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { BookOpen, ChevronDown, ChevronRight, Database, FileUp, Loader2, MessageSquare, Table2 } from "lucide-react";
+import { BookOpen, ChevronDown, ChevronRight, Database, FileUp, FolderTree, Loader2, MessageSquare, Table2 } from "lucide-react";
 import { api } from "../../lib/api";
 import { useStore } from "../../app/store";
 import { cx } from "../../ui/kit";
@@ -153,6 +153,14 @@ export function DataDock({ onShowTable }: { onShowTable: (name: string) => void 
         ) : (
           <p className="px-2 text-xs text-faint">没有文档。</p>
         )}
+      </Section>
+
+      <Section icon={<FolderTree size={12} />} title="项目文件">
+        <button onClick={() => setView("files")} className="flex w-full items-center gap-2 rounded-lg border border-line px-2.5 py-2 text-left text-xs text-muted hover:border-accent hover:text-accent">
+          <FolderTree size={14} className="shrink-0" />
+          <span>查看分类与导出交付包</span>
+          <span className="ml-auto">→</span>
+        </button>
       </Section>
 
       <Section icon={<MessageSquare size={12} />} title="本次会话" count={runs.length}>

@@ -38,7 +38,7 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 function Welcome() {
   const { pack, session } = useStore();
   const cards = [
-    { icon: Database, title: "加载数据", text: "左侧加载示例数据集，或把 CSV、Excel、文档拖进来", done: !!session?.tables.length },
+    { icon: Database, title: "加载数据", text: "点击左上角显示数据栏，加载示例数据集，或把 CSV、Excel、文档拖进来", done: !!session?.tables.length },
     { icon: Sparkles, title: "提问并确认计划", text: "用自然语言提问；Agent 先给出计划，你可以修改后再执行" },
     { icon: FileSearch, title: "看每一步", text: "中间实时显示代码、输出、检索和登记的结论，可按类型筛选" },
     { icon: ShieldCheck, title: "核对报告", text: "报告中每个数字都能点开溯源，没有来源的数字会被标红" },
@@ -133,6 +133,7 @@ export function Workspace() {
           <section className="min-h-[60vh] shrink-0 border-line bg-panel max-md:border-t md:min-h-0 md:border-l" style={{ width: window.innerWidth >= 768 ? prefs.reportWidth : undefined }}>
             <ReportPanel
               view={view}
+              runId={activeRun}
               onFocus={(id) => setFocus({ id, nonce: Date.now() })}
               onNotify={(t) => notify(t, "ok")}
               verified={!!activeRun && verified.has(activeRun)}

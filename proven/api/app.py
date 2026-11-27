@@ -15,6 +15,8 @@ from pydantic import BaseModel
 
 from .. import trace as T
 from ..config import Settings
+from ..bundle import build_bundle, build_manifest
+from ..changes import changes_to_markdown, derive_changes
 from ..notebook import export_notebook
 from ..service import Service
 
@@ -362,6 +364,22 @@ def create_app(service: Service | None = None) -> FastAPI:
             raise HTTPException(404, "片段不存在")
         return c.to_dict()
 
+    @app.get("/api/sessions/{sid}/files")
+    async def session_files(request: Request, sid: str):
+        session = get_session(request, sid)
+        manifest, _ = build_manifest(session, svc(request).trace, include_content=False)
+        return manifest
+
+    @app.get("/api/sessions/{sid}/bundle")
+    async def session_bundle(request: Request, sid: str):
+        session = get_session(request, sid)
+        payload = build_bundle(session, svc(request).trace)
+        return Response(
+            payload,
+            media_type="application/zip",
+            headers={"Content-Disposition": f'attachment; filename="proven-session-{sid}.zip"'},
+        )
+
     @app.get("/api/sessions/{sid}/notebook")
     async def notebook(request: Request, sid: str):
         session = get_session(request, sid)
@@ -414,6 +432,24 @@ def create_app(service: Service | None = None) -> FastAPI:
         except ValueError as e:
             raise HTTPException(400, str(e)) from e
         return {"experience_id": exp_id}
+
+    @app.get("/api/runs/{rid}/changes")
+    async def run_changes(request: Request, rid: str):
+        events = svc(request).trace.events(rid)
+        if not events:
+            raise HTTPException(404, "没有找到运行记录")
+        return derive_changes(events)
+
+    @app.get("/api/runs/{rid}/changes.md")
+    async def run_changes_markdown(request: Request, rid: str):
+        events = svc(request).trace.events(rid)
+        if not events:
+            raise HTTPException(404, "没有找到运行记录")
+        return Response(
+            changes_to_markdown(derive_changes(events)),
+            media_type="text/markdown; charset=utf-8",
+            headers={"Content-Disposition": f'attachment; filename="changes-{rid}.md"'},
+        )
 
     @app.get("/api/runs/{rid}/log.md")
     async def run_log(request: Request, rid: str):

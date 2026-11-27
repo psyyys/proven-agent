@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { Download, FileText, PanelLeft, PanelRight } from "lucide-react";
 import { api } from "../lib/api";
 import { DataView } from "../features/data/DataView";
+import { FilesView } from "../features/files/FilesView";
 import { EvalsView } from "../features/evals/EvalsView";
 import { ExperienceView } from "../features/experience/ExperienceView";
 import { HistoryView } from "../features/history/HistoryView";
@@ -56,6 +57,7 @@ function Views() {
     <Shell actions={actions} paletteActions={paletteActions}>
       {view === "analysis" && <Workspace />}
       {view === "data" && <DataView />}
+      {view === "files" && <FilesView />}
       {view === "knowledge" && <KnowledgeView />}
       {view === "rules" && <RulesView />}
       {view === "experience" && <ExperienceView />}

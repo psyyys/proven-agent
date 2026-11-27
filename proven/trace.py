@@ -44,6 +44,7 @@ CELL_EXECUTED = "cell.executed"
 RETRIEVAL = "retrieval"
 FINDING = "finding.recorded"
 ASK_USER = "agent.ask_user"
+REPORT_DRAFT = "report.draft"  # report text before programmatic number checking
 REPORT = "report.final"
 STEP_STARTED = "step.started"  # multi mode: an analyst starts one plan step
 STEP_FINISHED = "step.finished"

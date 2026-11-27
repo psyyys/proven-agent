@@ -488,6 +488,7 @@ class Orchestrator:
         messages = [{"role": "system", "content": "你是严谨的数据分析报告撰写者。"}, {"role": "user", "content": prompt}]
         resp = await self._call(ctx, messages, phase="report")
         report = _strip_fence(resp.content)
+        ctx.emit(T.REPORT_DRAFT, attempt=1, markdown=report)
         # Thresholds quoted from review issues ("少于 30 年") may appear in the limitations section.
         allowed = [run.question, json.dumps(run.plan or {}, ensure_ascii=False), review]
         check = check_report(report, run.findings, extra_allowed=allowed)
@@ -499,6 +500,7 @@ class Orchestrator:
             messages += [resp.as_message(), {"role": "user", "content": P.REPORT_FIX.format(problems="\n".join(problems))}]
             resp = await self._call(ctx, messages, phase="report_fix")
             report = _strip_fence(resp.content)
+            ctx.emit(T.REPORT_DRAFT, attempt=2, markdown=report)
             check = check_report(report, run.findings, extra_allowed=allowed)
             ctx.emit(T.CHECK, attempt=2, **check.to_dict())
 

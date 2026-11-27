@@ -7,6 +7,7 @@ script (one Chinook question). Useful for trying the interface and taking screen
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -130,7 +131,7 @@ class DemoChat(ScriptedChat):
         return await super().chat(messages, tools, json_mode)
 
 
-MULTI = "--multi" in sys.argv
+MULTI = "--multi" in sys.argv or os.environ.get("PROVEN_MODE") == "multi"
 
 
 def main() -> None:
@@ -141,7 +142,8 @@ def main() -> None:
     settings.llm_model = DemoChat.model
     service = Service(settings, model_factory=lambda: DemoChat(multi_script() if MULTI else script()), use_default_embedder=False)
     ports = [a for a in sys.argv[1:] if a.isdigit()]
-    uvicorn.run(create_app(service), host="127.0.0.1", port=int(ports[0]) if ports else 8000)
+    port = int(os.environ.get("PORT") or os.environ.get("PROVEN_PORT") or (ports[0] if ports else 8000))
+    uvicorn.run(create_app(service), host=os.environ.get("PROVEN_HOST", "127.0.0.1"), port=port)
 
 
 if __name__ == "__main__":

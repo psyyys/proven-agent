@@ -97,7 +97,7 @@ class Session:
             )
         names = []
         for p in paths:
-            prof = await self.load_table(p, dataset=ds.semantic)
+            prof = await self.load_table(p, dataset=ds.id)
             names.append(prof["name"])
         if ds.semantic:
             self.semantic_datasets.add(ds.semantic)
